@@ -1,0 +1,34 @@
+# Sample configuration for DB Import Export Tool
+databases:
+  source:
+    url: jdbc:mysql://localhost:3306/source_db
+    username: root
+    password: ${DB_PASSWORD}
+    driver: com.mysql.cj.jdbc.Driver
+    type: MYSQL
+    pool:
+      enabled: true
+      minIdle: 5
+      maxSize: 20
+      
+  target:
+    url: jdbc:postgresql://localhost:5432/target_db
+    username: postgres
+    password: ${DB_PASSWORD}
+    driver: org.postgresql.Driver
+    type: POSTGRESQL
+    pool:
+      enabled: false
+
+export:
+  defaultFormat: CSV
+  batchSize: 1000
+  compress: true
+  
+import:
+  batchSize: 500
+  useTransaction: true
+  
+logging:
+  level: INFO
+  file: logs/db-tool.log
